@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Vazirmatn", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-orange: #F58220;
+  --color-brand-orange-hover: #DC6D10;
+  --color-brand-black: #111111;
+  --color-brand-charcoal: #1A1A1A;
+  --color-brand-dark: #101010;
+  --color-brand-light: #F7F7F5;
+  --color-brand-gray: #777777;
+}
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(16px, 3vw, 40px);
+  --hd-h: 72px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F7F7F5;
+    color: #111111;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Architectural hairline grid background utility */
+.arch-grid-dark {
+  background-image:
+    linear-gradient(to left, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.arch-grid-light {
+  background-image:
+    linear-gradient(to left, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Clip-path framed hero matching architectural motion */
+.hhero-frame {
+  --cx: var(--gutter);
+  --ct: 0px;
+  --cr: 24px;
+  --k: 1;
+  clip-path: inset(
+    var(--ct)
+    calc(var(--cx) * var(--k))
+    var(--ct)
+    calc(var(--cx) * var(--k))
+    round calc(var(--cr) * var(--k))
+  );
+  will-change: clip-path;
+}
+
+@media (min-width: 1024px) {
+  .hhero-frame {
+    --cr: 36px;
+  }
+}
+
+/* Cursor-reactive sheen text on hero headline */
+.hero-sheen-text {
+  --hx: 58%;
+  --hy: 42%;
+  background:
+    radial-gradient(circle 180px at var(--hx) var(--hy), #FFFFFF 0%, #FFFFFF 22%, rgba(255, 255, 255, 0.78) 45%, transparent 78%),
+    linear-gradient(105deg, #CFCFD6 0%, #FFFFFF 35%, #F7F7F5 55%, #D6D6DD 80%, #B8BAC4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Continuous marquee ticker */
+@keyframes ticker-scroll-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll-rtl 55s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track,
+.ticker-wrap.is-paused .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Dual-layer color lens reveal on imagery */
+.lens-frame {
+  --mx: 55%;
+  --my: 45%;
+  --lr: 0px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lens-frame .lens-base {
+  filter: grayscale(100%) contrast(1.06);
+  transition: transform 0.7s var(--ease-expo);
+}
+
+.lens-frame .lens-color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: circle(var(--lr) at var(--mx) var(--my));
+  pointer-events: none;
+  transition: transform 0.7s var(--ease-expo);
+}
+
+/* Stacked card dimming overlay */
+.stack-card-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 16, 16, var(--dim, 0));
+  pointer-events: none;
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hhero-frame {
+    clip-path: none !important;
+  }
+  .hero-sheen-text {
+    background: none;
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+  .lens-frame .lens-base {
+    filter: none;
+  }
+  .lens-frame .lens-color {
+    display: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

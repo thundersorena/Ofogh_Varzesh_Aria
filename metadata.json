@@ -1,0 +1,8 @@
+{
+  "name": "افق ورزش آریا | Ofogh Varzesh Aria",
+  "description": "ارائه‌دهنده راهکارهای تخصصی کفپوش ورزشی، تجاری، صنعتی و فضای باز با تمرکز بر کیفیت، دوام و عملکرد فنی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
